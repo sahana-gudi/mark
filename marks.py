@@ -1,20 +1,24 @@
-m1 = float(input("Enter subject 1 marks: "))
-m2 = float(input("Enter subject 2 marks: "))
-m3 = float(input("Enter subject 3 marks: "))
-m4 = float(input("Enter subject 4 marks: "))
-m5 = float(input("Enter subject 5 marks: "))
+import sys
 
-avg = (m1 + m2 + m3 + m4 + m5) / 5
+# Read 5 marks from command-line arguments
+marks = list(map(float, sys.argv[1:]))
 
-print("Average =", avg)
+if len(marks) != 5:
+    print("Error: Please provide exactly 5 marks.")
+    sys.exit(1)
 
-if avg >= 90:
-    print("Grade = A")
-elif avg >= 75:
-    print("Grade = B")
-elif avg >= 60:
-    print("Grade = C")
-elif avg >= 45:
-    print("Grade = D")
+average = sum(marks) / 5
+
+if average >= 90:
+    grade = "A"
+elif average >= 75:
+    grade = "B"
+elif average >= 60:
+    grade = "C"
+elif average >= 40:
+    grade = "D"
 else:
-    print("Grade = Fail")
+    grade = "Fail"
+
+print(f"Average Marks: {average:.2f}")
+print(f"Grade: {grade}")
